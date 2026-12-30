@@ -190,6 +190,28 @@ class Test_Renderer extends WP_UnitTestCase {
 	/**
 	 * @covers ::render
 	 */
+	public function test_fallback_keeps_the_same_recipient_and_language() {
+		$renderer = $this->renderer();
+		foreach ( array( 'organisation', 'fundraising_event', 'project' ) as $type ) {
+			foreach ( array( 'de', 'en' ) as $lang ) {
+				if ( 'de' === $lang && 'project' === $type ) {
+					continue;
+				}
+				$attrs = array(
+					'project_id'    => 987654321,
+					'receiver_type' => $type,
+					'lang'          => $lang,
+				);
+				$html  = $renderer->render( $attrs );
+				$this->assertStringContainsString( 'href="' . esc_url( $renderer->build_url( $attrs ) ) . '"', $html );
+				$this->assertStringNotContainsString( '/de/donate/platform/projects/', $html );
+			}
+		}
+	}
+
+	/**
+	 * @covers ::render
+	 */
 	public function test_render_escapes_attributes() {
 		$html = $this->renderer()->render(
 			array(

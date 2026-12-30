@@ -2,9 +2,9 @@
 Contributors:      saskialund
 Tags:              betterplace, spende, spendenformular, donation, gemeinnützig, verein, nonprofit, gutenberg, shortcode
 Requires at least: 6.0
-Tested up to:      6.6
+Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        0.1.5
+Stable tag:        0.1.6
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,17 +16,17 @@ Spendenformular von betterplace.org direkt in deiner WordPress-Seite einbinden �
 
 Du sammelst über [betterplace.org](https://www.betterplace.org/) Spenden für deinen Verein, deine Stiftung oder dein Projekt — und betreibst eine WordPress-Website? Dann hilft dir dieses Plugin, das betterplace-Spendenformular direkt auf einer Seite, in einem Beitrag oder in einem Popup auf deiner Website zu zeigen.
 
-So müssen deine Besucher:innen nicht erst zu betterplace klicken, um zu spenden — sie können direkt bei dir spenden. Erfahrungsgemäß steigert das die Spendenbereitschaft, weil weniger Klicks zwischen "ich will spenden" und "abgeschickt" liegen.
+Besucherinnen und Besucher können das Formular direkt auf deiner Seite ausfüllen.
 
 **Was das Plugin macht (und was es bewusst NICHT macht)**
 
-Es bindet das offizielle Spendenformular von betterplace.org in einem Iframe ein. Sämtliche Spende, Bezahlung, Quittungs-Mail läuft direkt zwischen Spender:in und betterplace — genauso wie wenn du nur einen Link gesetzt hättest. Deine Website ist nur der Anzeige-Rahmen, sie speichert weder Spenden noch Zahlungsdaten.
+Das Plugin bindet das Formular in einem Iframe ein. Beim Laden verbindet sich der Browser mit betterplace.org. Eingaben und Zahlung verarbeitet betterplace.
 
 **Was du gegenüber dem offiziellen betterplace-Snippet gewinnst**
 
 * Keine Konsolen-Fehler mehr ("Identifier '$' has already been declared"), die in manchen WordPress-Setups durch den betterplace-Loader entstehen
 * Keine endlos drehenden Lade-Spinner, weil der Loader-JS aufgrund desselben Bugs vorzeitig abbricht
-* Volle Kontrolle über Farbe, Standard-Betrag, Intervall, Zahlungsart, Spracheinstellung — über die Plugin-Einstellungen, nicht über Code
+* Farben, Betrag, Intervall, Zahlungsart und Sprache im Block oder per Shortcode festlegen
 * Automatische Anpassung der Breite auf Smartphones (mobile-tauglich out of the box)
 * Auto-Updates direkt im WordPress-Backend, ohne dass du einen Lizenzschlüssel eintragen musst
 
@@ -34,7 +34,7 @@ Es bindet das offizielle Spendenformular von betterplace.org in einem Iframe ein
 
 * **Gutenberg-Block** „Betterplace-Spendenformular" mit Live-Vorschau im Editor
 * **Shortcode** `[betterplace_donation project_id="…"]` für klassische Editoren, Sidebars, Popups und Page-Builder
-* **Einstellungs-Seite** unter „Einstellungen → Spendenformular" für Site-weite Standardwerte
+* **Einstellungs-Seite** unter „Einstellungen → Spendenformular" für Standardwerte des Shortcodes
 * Konfigurierbar: Projekt-ID, Akzentfarbe, Hintergrund, Standard-Betrag, Intervall (einmalig/monatlich/jährlich), vorausgewählte Zahlungsart, Sprache (Deutsch/Englisch), Iframe-Größe
 * Funktioniert mit Spendenprojekten, Spendenaktionen und Organisations-Spenden
 * Funktioniert mit gängigen Popup-Lösungen, auch in Kombination mit Divi Pixel
@@ -56,8 +56,9 @@ Es bindet das offizielle Spendenformular von betterplace.org in einem Iframe ein
 1. Plugin-ZIP von [isla-stud.io](https://isla-stud.io/downloads/betterplace-donation-formular-fuer-wordpress/) herunterladen
 2. WordPress-Backend → Plugins → Installieren → Plugin hochladen → ZIP wählen → Jetzt installieren
 3. Aktivieren
-4. (Optional) Unter „Einstellungen → Spendenformular" deine Standard-Projekt-ID und Farben eintragen
-5. Block oder Shortcode auf eine Seite einfügen — fertig
+4. (Optional) Unter „Einstellungen → Spendenformular" deine Standard-Projekt-ID und Farben für den Shortcode eintragen. Im Block die ID direkt in der Seitenleiste setzen.
+5. Über das Plus „Betterplace-Spendenformular“ einfügen, rechts den Empfängertyp wählen und die passende ID eintragen. Alternativ `[betterplace_donation project_id="99999056"]` mit eigener ID verwenden.
+6. In der Vorschau Empfänger und Alternativlink prüfen.
 
 == Frequently Asked Questions ==
 
@@ -75,7 +76,7 @@ Ja. Im Block-Editor kannst du den Empfängertyp wählen (Projekt, Spendenaktion,
 
 = Was passiert mit Daten meiner Spender:innen? =
 
-Das Plugin sammelt **keine** Daten — es zeigt das offizielle Spendenformular von betterplace.org in einem Iframe. Die Spende, die Eingaben, die Zahlung laufen direkt zwischen Spender:in und betterplace. Datenschutzrechtlich genauso wie wenn du einen Link zu betterplace setzt.
+Beim Laden des Formulars stellt der Browser eine Verbindung zu betterplace.org her. Das Plugin speichert keine Spendendaten.
 
 = Kann ich mehrere Spendenformulare auf einer Seite einbinden? =
 
@@ -89,6 +90,10 @@ Ja. Ab Version 0.1.5 passt sich die Breite des Iframes automatisch an die Bildsc
 
 Ja. Speziell für Divi Pixel Popups wurde das Plugin getestet und ein bekannter Layout-Bug behoben.
 
+= Warum fehlt das Formular? =
+
+Lade den Editor nach dem Update neu. Ein Block braucht seine eigene ID. Fehlt sie, sehen Gäste kein Formular. Beim Shortcode prüfe auch die Standard-Projekt-ID unter „Einstellungen → Spendenformular“.
+
 = Wer hilft mir, wenn etwas nicht funktioniert? =
 
 [GitHub-Issue öffnen](https://github.com/s-a-s-k-i-a/betterplace-donation-embed/issues/new) oder eine Mail an `hello@isla-stud.io`.
@@ -99,12 +104,14 @@ Komplette technische Doku (Architektur, API, Filter, Konstanten, Tests, CI) lieg
 
 == Screenshots ==
 
-1. Das Spendenformular auf einer WordPress-Seite (Desktop-Ansicht).
-2. Dasselbe Formular auf einem Smartphone — automatisch angepasst.
-3. Gutenberg-Block-Einstellungen im Editor (Projekt-ID, Farben, Betrag, Intervall, …).
-4. Einstellungs-Seite unter „Einstellungen → Spendenformular" für Site-weite Defaults.
+1. Die Seitenleiste des Blocks mit ID, Empfängertyp und Sprache.
 
 == Changelog ==
+
+= 0.1.6 =
+* Der Block lädt seine WordPress-Abhängigkeiten vor dem Editorskript. Dadurch erscheint er wieder in der Blocksuche.
+* Die Einstellungen erklären jetzt, welche Vorgaben für den Shortcode und welche für den Block gelten.
+* Bei Organisationen, Spendenaktionen und englischsprachigen Formularen öffnet der Alternativlink dasselbe Formular in einem eigenen Tab. Zuvor verwies er immer auf ein deutschsprachiges Projekt mit derselben ID.
 
 = 0.1.5 =
 * Smartphone-Anpassung greift jetzt zuverlässig. Auf schmalen Bildschirmen füllt das Spendenformular automatisch die verfügbare Breite, statt mit fester Pixelgröße über den Rand hinauszulaufen.
@@ -126,6 +133,9 @@ Komplette technische Doku (Architektur, API, Filter, Konstanten, Tests, CI) lieg
 * Erstveröffentlichung: Shortcode, Gutenberg-Block, Einstellungs-Seite, Test-Setup.
 
 == Upgrade Notice ==
+
+= 0.1.6 =
+Lade den Editor nach dem Update neu. Vorhandene Blöcke und Shortcodes behalten ihre bisherigen Vorgaben. Prüfe bei Organisationen und Spendenaktionen den Alternativlink.
 
 = 0.1.5 =
 Smartphone-Anpassung greift jetzt zuverlässig. Empfohlen für alle, die das Formular in Popups oder schmalen Spalten einbinden.

@@ -19,8 +19,8 @@ Wenn du dich in einem oder mehreren dieser Punkte wiederfindest: willkommen, hie
 
 ## Was bringt mir das?
 
-- **Mehr Spenden.** Studien zeigen seit Jahren: jede zusätzliche Klick-Hürde zwischen "ich möchte spenden" und "Spende abgeschickt" senkt die Conversion. Wenn das Spendenformular direkt auf deiner Seite ist, statt einen Klick weg auf betterplace.org, bleiben mehr Spender:innen dabei.
-- **Volle Kontrolle über den Auftritt.** Farbe, Standard-Betrag, einmalig/monatlich/jährlich, vorausgewählte Zahlungsart — alles über die Plugin-Einstellungen anpassbar, ohne dass du Code schreiben musst.
+- **Kurzer Weg zum Formular.** Wer spenden möchte, kann das Formular direkt auf deiner Seite ausfüllen.
+- **Eigene Vorgaben.** Wähle Farben, Betrag, Intervall, Sprache und Zahlungsart im Block oder per Shortcode.
 - **Keine technischen Stolpersteine.** Das Plugin umgeht einen bekannten Bug im offiziellen betterplace-JavaScript-Loader, der dazu führt, dass das Spendenformular in manchen Setups gar nicht erscheint oder die ganze Seite verlangsamt. Details dazu unten unter "Warum es dieses Plugin gibt".
 - **Auto-Updates.** Wenn eine neue Plugin-Version verfügbar ist, siehst du das wie bei jedem anderen WordPress-Plugin im Backend und kannst es mit einem Klick installieren. Kein Lizenzschlüssel-Eintrag nötig.
 - **Mobile-tauglich.** Auf Smartphones passt sich das Formular automatisch an die Bildschirmbreite an.
@@ -29,7 +29,7 @@ Wenn du dich in einem oder mehreren dieser Punkte wiederfindest: willkommen, hie
 
 1. **ZIP herunterladen** über [isla studio](https://isla-stud.io/downloads/betterplace-donation-formular-fuer-wordpress/) (kostenlos, einfache E-Mail-Eingabe).
 2. **In WordPress hochladen:** Plugins → Installieren → Plugin hochladen → ZIP-Datei wählen → Jetzt installieren.
-3. **Aktivieren** — fertig. Optional: unter **Einstellungen → Spendenformular** Standardwerte hinterlegen (z. B. deine Projekt-ID), damit du sie nicht jedes Mal eintragen musst.
+3. **Aktivieren** — fertig. Optional: unter **Einstellungen → Spendenformular** Standardwerte für den Shortcode hinterlegen, zum Beispiel deine Projekt-ID.
 
 > **Wo finde ich meine Projekt-ID?**
 > Die Nummer am Anfang der URL deines betterplace-Projekts. Beispiel: bei `https://www.betterplace.org/de/projects/4667-tierheim-hannover` ist die Projekt-ID `4667`.
@@ -41,8 +41,10 @@ Wenn du dich in einem oder mehreren dieser Punkte wiederfindest: willkommen, hie
 1. Seite oder Beitrag bearbeiten
 2. Plus-Symbol klicken (neuen Block einfügen), nach **„Betterplace-Spendenformular"** suchen
 3. Block einfügen
-4. In der rechten Seitenleiste deine Projekt-ID + gewünschte Einstellungen eintragen
-5. Seite veröffentlichen oder aktualisieren — fertig
+4. Rechts den Empfängertyp wählen, die zugehörige ID eintragen und die Formularsprache prüfen
+5. Den Entwurf speichern und in der Vorschau Empfänger und Alternativlink prüfen. Erst dann veröffentlichen.
+
+![Im Block die passende ID eintragen, den Empfängertyp auswählen und die Sprache prüfen](assets/screenshot-1.png)
 
 ### Variante B: Mit dem Shortcode (für klassische Editoren oder spezielle Bereiche)
 
@@ -58,21 +60,29 @@ Statt `4667` natürlich deine eigene Projekt-ID einsetzen. Wenn du mehr anpassen
 [betterplace_donation project_id="4667" color="6c9c2e" default_amount="25" default_interval="monthly"]
 ```
 
-(Eine vollständige Liste aller Optionen mit Erklärung findest du auf der Einstellungen-Seite des Plugins im WordPress-Backend.)
+Für eine Organisation oder Spendenaktion immer die passende ID mit angeben. Beispiel für ein englisches Formular mit Platzhalter-ID:
+
+`[betterplace_donation project_id="99999056" receiver_type="organisation" lang="en"]`
+
+Alle [Shortcode-Attribute](docs/DEVELOPERS.md#shortcode-and-block-attributes) mit ihren möglichen Werten.
 
 ## Anpassungen über die Einstellungen
 
-Unter **Einstellungen → Spendenformular** kannst du Standardwerte hinterlegen, die für *jeden* Shortcode und Block automatisch greifen, ohne dass du sie jedes Mal eintragen musst:
+Unter **Einstellungen → Spendenformular** kannst du diese Werte für den Shortcode voreinstellen. Angaben im Shortcode haben Vorrang.
 
 - Projekt-ID (für deine Hauptkampagne)
-- Akzentfarbe (passend zu deinem Vereins-Design)
+- Akzentfarbe und Hintergrundfarbe
 - Standard-Spendenbetrag
 - Standard-Intervall (einmalig, monatlich, jährlich)
 - Iframe-Breite und -Höhe
 
-So musst du im Block oder Shortcode nur noch eintragen, was vom Default abweichen soll.
+Im Block trägst du die ID direkt in der Seitenleiste ein. Prüfe dort auch den Betrag, das Intervall und die Farben. Der Block hat eigene Vorgaben. Ohne ID sehen Besucherinnen und Besucher an dieser Stelle kein Formular.
 
 ## Häufige Fragen
+
+**Warum fehlt das Formular?**
+
+Suche über das Plus im Editor nach „Betterplace“. Fehlt der Block nach dem Update, lade den Editor neu. Ist der Block vorhanden, prüfe die ID in seiner Seitenleiste. Ein leerer Block bleibt für Gäste unsichtbar. Beim Shortcode prüfe auch die Vorgaben unter „Einstellungen → Spendenformular“. Bleibt der Rahmen leer, prüfe, ob das Laden von betterplace.org zugelassen ist.
 
 **Brauche ich einen Lizenzschlüssel?**
 Nein. Das Plugin ist kostenlos. Du brauchst weder einen Account bei uns noch ein Lizenz-Feld auszufüllen. Einfach herunterladen, hochladen, aktivieren.
@@ -81,10 +91,10 @@ Nein. Das Plugin ist kostenlos. Du brauchst weder einen Account bei uns noch ein
 Ja. Sobald wir eine neue Version veröffentlichen, erscheint die Update-Benachrichtigung wie bei jedem anderen Plugin in deinem WordPress-Backend.
 
 **Was passiert mit Daten meiner Spender:innen?**
-Das Plugin sammelt **keine** Daten — es zeigt das offizielle Spendenformular von betterplace.org in einem Iframe. Die Spende, die Eingaben, die Zahlung — alles läuft direkt zwischen Spender:in und betterplace, deine Website ist nur der Anzeige-Rahmen. Damit gelten dieselben Datenschutz-Bedingungen, die du auch bei einem Link zu betterplace hättest.
+Bereits beim Laden des Formulars verbindet sich der Browser mit betterplace.org. Eingaben und Zahlung verarbeitet betterplace. Dieses Plugin speichert keine Spendendaten.
 
 **Was sieht meine Website an Daten?**
-Nur den Klick auf das Spendenformular (wie bei jedem Element auf deiner Seite). Das Plugin selbst sendet einmal pro Monat einen Update-Check an `isla-stud.io` mit der URL deiner Website — vergleichbar mit dem, was WordPress selbst gegenüber wordpress.org tut. Mehr Details + Opt-out: siehe [Entwickler-Doku](docs/DEVELOPERS.md#auto-updates).
+Für die Aktivierung und Updateprüfung übermittelt das Plugin unter anderem die Website-Adresse an isla-stud.io. Die Aktivierung wird nach einem Adresswechsel oder nach 30 Tagen erneuert. [Details und Abschaltmöglichkeit](docs/DEVELOPERS.md#auto-updates).
 
 **Funktioniert das auch mit Spendenaktionen statt einzelnen Projekten?**
 Ja. Zusätzliches Attribut `receiver_type="fundraising_event"` oder `receiver_type="organisation"` setzen + die passende ID. Bei einer Spendenaktion ist die ID aus deren betterplace-URL ablesbar.

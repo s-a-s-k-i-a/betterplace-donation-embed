@@ -100,12 +100,16 @@ class Betterplace_Donation_Embed_Renderer {
 		}
 
 		$title = sprintf(
-			/* translators: %d: betterplace project ID. */
-			__( 'Spendenformular (betterplace-Projekt %d)', 'betterplace-donation-embed' ),
+			/* translators: %d: betterplace recipient ID. */
+			__( 'Spendenformular (betterplace-ID %d)', 'betterplace-donation-embed' ),
 			$cfg['receiver_id']
 		);
 
-		$fallback_url   = self::DOMAIN . self::FALLBACK_PATH . $cfg['receiver_id'];
+		// The legacy platform link is specific to German projects.
+		// In all other cases open the exact form in a separate tab.
+		$fallback_url   = 'project' === $cfg['receiver_type'] && 'de' === $cfg['lang']
+			? self::DOMAIN . self::FALLBACK_PATH . $cfg['receiver_id']
+			: $url;
 		$fallback_label = __( 'Alternativ direkt auf betterplace.org spenden', 'betterplace-donation-embed' );
 
 		++self::$instance_counter;

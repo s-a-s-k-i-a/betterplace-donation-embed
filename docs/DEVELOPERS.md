@@ -65,6 +65,7 @@ betterplace-donation-embed/
 │   └── class-edd-sl-plugin-updater.php  # Vendored EDD-SL update client (v1.9.1)
 ├── blocks/donation/
 │   ├── block.json                   # Block manifest (apiVersion 3)
+│   ├── edit.asset.php               # WordPress script dependencies and version
 │   ├── edit.js                      # Editor preview + InspectorControls (no build step)
 │   └── style.css                    # Frontend + editor styles
 ├── assets/css/admin.css             # Settings page styling
@@ -101,12 +102,12 @@ https://www.betterplace.org/<lang>/donate/iframe/<receiver_type>s/<receiver_id>
 
 ## Shortcode and block attributes
 
-All attributes accepted by `[betterplace_donation]` and the Gutenberg block:
+The shortcode and block share the following fields except where indicated. For organisations and fundraising events, always supply the matching ID.
 
 | Attribute | Default | Notes |
 |---|---|---|
-| `project_id` | (required) | Numeric betterplace project ID (e.g. `4667` for "Tierheim Hannover"). |
-| `receiver_id` | = `project_id` | Override if `receiver_type` is not `project`. |
+| `project_id` | block: 0, shortcode: site setting | Numeric ID for the selected recipient type. |
+| `receiver_id` | = `project_id` | Shortcode only. Overrides `project_id`. |
 | `receiver_type` | `project` | `project`, `fundraising_event`, or `organisation`. |
 | `lang` | `de` | `de` or `en`. |
 | `color` | `6c9c2e` | Accent color, 6-digit hex without `#`. |
@@ -124,12 +125,12 @@ Sanitization: hex validated against `/^[0-9a-fA-F]{6}$/`, dimensions clamped, en
 
 ## Settings page
 
-`Settings → Spendenformular` (capability: `manage_options`) holds site-wide defaults. Stored in option `bpde_settings`. Per-instance attributes (block/shortcode) always override site-wide defaults; site-wide defaults override the hardcoded fallbacks in `Renderer`.
+`Settings → Spendenformular` (capability: `manage_options`) holds site-wide defaults. Stored in option `bpde_settings`. Shortcodes inherit these settings when attributes are omitted. WordPress fills missing block attributes from `block.json` before calling the renderer. The block therefore has its own defaults, including a zero project ID. A block without an ID stays hidden from visitors even if a site-wide ID exists.
 
 Resolution order:
 
 ```
-hardcoded defaults  <  bpde_settings (admin)  <  shortcode/block attributes
+hardcoded defaults  <  bpde_settings (admin)  <  shortcode attributes or prepared block attributes
 ```
 
 ---
@@ -153,7 +154,7 @@ add_filter( 'bpde_disable_updater', '__return_true' );
 
 ### Self-hosted override
 
-Point at a different EDD store / use your own license:
+Override the license for the configured store:
 
 ```php
 define( 'BPDE_EDD_LICENSE_KEY', 'your-own-key' );
@@ -232,7 +233,7 @@ Two distribution channels:
 Every release needs **two** state changes:
 
 1. **GitHub side:**
-   - bump version in `betterplace-donation-embed.php` (header + `BPDE_VERSION`), `blocks/donation/block.json`, `readme.txt` (Stable tag + Changelog)
+   - bump version in `betterplace-donation-embed.php` (header + `BPDE_VERSION`), `blocks/donation/block.json`, `blocks/donation/edit.asset.php`, `readme.txt` (Stable tag + Changelog)
    - commit, push, wait for CI green
    - build distribution ZIP via the `rsync` + `zip` recipe at the bottom of this file
    - `git tag -a vX.Y.Z`, push tag, `gh release create vX.Y.Z` with the ZIP attached
