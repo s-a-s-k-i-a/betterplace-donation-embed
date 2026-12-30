@@ -51,7 +51,7 @@
 						icon: 'heart',
 						label: __( 'Betterplace-Spendenformular', 'betterplace-donation-embed' ),
 						instructions: __(
-							'Bitte rechts in der Seitenleiste die betterplace-Projekt-ID eintragen.',
+							'Bitte rechts in der Seitenleiste die betterplace-ID eintragen.',
 							'betterplace-donation-embed'
 						),
 					}
@@ -84,8 +84,8 @@
 					},
 						el( 'p', { style: { margin: '0 0 .5em', fontSize: '12px', color: '#50575e' } },
 							sprintf(
-								/* translators: %d: betterplace project ID. */
-								__( 'Vorschau: betterplace-Projekt %d', 'betterplace-donation-embed' ),
+								/* translators: %d: betterplace recipient ID. */
+								__( 'Vorschau: betterplace-ID %d', 'betterplace-donation-embed' ),
 								attrs.project_id
 							)
 						),
@@ -111,7 +111,7 @@
 				el( InspectorControls, null,
 					el( PanelBody, { title: __( 'Projekt', 'betterplace-donation-embed' ), initialOpen: true },
 						el( TextControl, {
-							label: __( 'Betterplace-Projekt-ID', 'betterplace-donation-embed' ),
+							label: __( 'Betterplace-ID', 'betterplace-donation-embed' ),
 							type: 'number',
 							value: attrs.project_id || '',
 							onChange: setAttrInt( 'project_id' ),
@@ -160,8 +160,8 @@
 							options: [
 								{ value: '', label: __( 'Keine Vorauswahl', 'betterplace-donation-embed' ) },
 								{ value: 'paypal', label: 'PayPal' },
-								{ value: 'stripe', label: 'Kreditkarte (Stripe)' },
-								{ value: 'stripe_sepa_debit', label: 'SEPA-Lastschrift' },
+								{ value: 'stripe', label: __( 'Kreditkarte (Stripe)', 'betterplace-donation-embed' ) },
+								{ value: 'stripe_sepa_debit', label: __( 'SEPA-Lastschrift', 'betterplace-donation-embed' ) },
 								{ value: 'apple_pay', label: 'Apple Pay' },
 								{ value: 'google_pay', label: 'Google Pay' },
 							],

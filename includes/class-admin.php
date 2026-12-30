@@ -55,7 +55,7 @@ class Betterplace_Donation_Embed_Admin {
 			'bpde_defaults',
 			__( 'Standardwerte', 'betterplace-donation-embed' ),
 			function () {
-				echo '<p>' . esc_html__( 'Diese Werte gelten als Fallback, wenn Shortcode oder Block kein eigenes Attribut setzen.', 'betterplace-donation-embed' ) . '</p>';
+				echo '<p>' . esc_html__( 'Der Shortcode verwendet diese Werte, wenn du keine eigenen Angaben machst. Der Block hat eigene Vorgaben. Trage die ID im Block direkt ein. Sprache und Zahlungsart wählst du im Block oder mit den Shortcode-Attributen lang und default_payment_method.', 'betterplace-donation-embed' ) . '</p>';
 			},
 			self::PAGE_SLUG
 		);
@@ -220,7 +220,7 @@ class Betterplace_Donation_Embed_Admin {
 					<?php
 					printf(
 						/* translators: %s: block name */
-						esc_html__( 'Im Block-Editor: „%s" suchen und einfügen. Einstellungen in der rechten Sidebar.', 'betterplace-donation-embed' ),
+						esc_html__( 'Suche im Block-Editor nach „%s“. Wähle rechts den Empfängertyp und trage die dazugehörige ID ein.', 'betterplace-donation-embed' ),
 						esc_html__( 'Betterplace-Spendenformular', 'betterplace-donation-embed' )
 					);
 					?>
